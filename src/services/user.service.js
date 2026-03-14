@@ -1,7 +1,7 @@
 import * as userRepository from "../repositories/user.repository.js"
 
-export const getAllUsers = async () => {
-	return userRepository.findAllUsers()
+export const getAllUsers = async (searchQuery) => {
+  return userRepository.findAllUsers(searchQuery);
 }
 
 export const getUserById = async (id) => {
