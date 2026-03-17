@@ -1,8 +1,22 @@
 import * as userRepository from "../repositories/user.repository.js"
 
-export const getAllUsers = async (searchQuery) => {
-  return userRepository.findAllUsers(searchQuery);
+export const getUsers = async (query) => {
+	const filters = {}
+
+	if (query.age) {
+		filters.age = query.age
+	}
+
+	if (query.name) {
+		filters.name = query.name
+	}
+
+	const page = parseInt(query.page, 10) || 1
+	const limit = parseInt(query.limit, 10) || 10
+
+	return userRepository.findUsers(filters, page, limit)
 }
+
 
 export const getUserById = async (id) => {
 	const user = await userRepository.findUserById(id)

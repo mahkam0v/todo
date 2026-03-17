@@ -13,6 +13,12 @@ export const findTodosByUserId = async (userId, query) => {
   return Todo.find(filter)
 }
 
+export const findTodos = async (filters, page, limit) => {
+	const skip = (page - 1) * limit
+
+	return Todo.find(filters).skip(skip).limit(limit)
+}
+
 export const findTodoById = async (id) => {
   return Todo.findById(id)
 }

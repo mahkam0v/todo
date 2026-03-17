@@ -16,9 +16,27 @@ export const getTodoById = async (id) => {
   return todo
 }
 
-export const createTodo = async (userId, data) => {
 
-  const { title, description, completed } = data
+export const getTodos = async (query) => {
+  const filters = {}
+
+  if (query.title) {
+    filters.title = query.title
+  }
+
+  if (query.description) {
+    filters.description = query.description
+  }
+
+  const page = parseInt(query.page, 10) || 1
+  const limit = parseInt(query.limit, 10) || 10
+
+  return todoRepository.findTodos(filters, page, limit)
+}
+
+export const createTodo = async (data) => {
+
+  const { title, description, completed, userId } = data
 
   if (!title) {
     const error = new Error("Title is required")
@@ -32,6 +50,7 @@ export const createTodo = async (userId, data) => {
     completed
   })
 }
+
 export const updateTodo = async (id, data) => {
   const updatedTodo = await todoRepository.updateTodoById(id, data)
 

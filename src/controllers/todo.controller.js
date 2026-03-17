@@ -2,7 +2,19 @@ import * as todoService from "../services/todo.service.js"
 
 export const getUserTodos = async (req, res, next) => {
   try {
-    const todos = await todoService.getTodosByUser(req.params.userId)
+    const todos = await todoService.getTodosByUserId(
+      req.params.userId,
+      req.query
+    )
+    res.json(todos)
+  } catch (error) {
+    next(error)
+  }
+}
+
+export const getAllTodos = async (req, res, next) => {
+  try {
+    const todos = await todoService.getTodos(req.query)
     res.json(todos)
   } catch (error) {
     next(error)
@@ -20,10 +32,7 @@ export const getTodoById = async (req, res, next) => {
 
 export const createTodo = async (req, res, next) => {
   try {
-    const todo = await todoService.createTodo(
-      req.params.id,  
-      req.body
-    )
+    const todo = await todoService.createTodo(req.body)
 
     res.status(201).json(todo)
   } catch (error) {

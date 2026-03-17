@@ -13,6 +13,8 @@ app.use(express.json())
 
 app.use("/api/users", userRoutes)
 app.use("/api/todos", todoRoutes) 
+app.use("/uploads", express.static("uploads"))
+
 
 
 const PORT = process.env.PORT || 3000

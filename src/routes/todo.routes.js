@@ -1,6 +1,7 @@
 import { Router } from "express"
 import {
   getUserTodos,
+  getAllTodos,
   getTodoById,
   createTodo,
   updateTodo,
@@ -9,10 +10,10 @@ import {
 
 const router = Router()
 
-router.get("/user/:userId", getUserTodos)
-router.get("/:id", getTodoById)
+router.get("/", getAllTodos)
+router.get("/todos/:id", getTodoById)
 router.post("/user/:userId", createTodo)
-router.put("/:id", updateTodo)
-router.delete("/:id", deleteTodo)
+router.put("/update/:id", updateTodo)
+router.delete("/delete/:id", deleteTodo)
 
 export default router

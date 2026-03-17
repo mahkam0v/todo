@@ -1,14 +1,11 @@
 import User from "../models/user.model.js"
 
-export const findAllUsers = async (searchQuery) => {
-  const filter = {};
-  
-  if (searchQuery) {
-    filter.name = { $regex: searchQuery, $options: 'i' }; 
-  }
+export const findUsers = async (filters, page, limit) => {
+	const skip = (page - 1) * limit
 
-  return await User.find(filter);
+	return User.find(filters).skip(skip).limit(limit)
 }
+
 
 export const findUserById = async (id) => {
   return User.findById(id)
