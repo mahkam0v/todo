@@ -11,8 +11,8 @@ import * as userService from "../services/user.service.js"
 
 export const getUsers = async (req, res, next) => {
   try {
-    const { search } = req.query; // 1. Postmandagi "Ali"ni ushladik
-    const users = await userService.getAllUsers(search); // 2. Uni Servicega berdik
+    const { search } = req.query;
+    const users = await userService.getAllUsers(search);
     res.json(users);
   } catch (error) {
     next(error);

@@ -51,7 +51,7 @@ export const create = async (userId, data) => {
   return await newTodo.save();
 };
 
-export const update = async (id, data) => {
+export const update = async (id, data) => {   
   return await Todo.findByIdAndUpdate(id, data, { new: true });
 };
 
