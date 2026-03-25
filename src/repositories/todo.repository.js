@@ -22,14 +22,11 @@ export const findTodos = async (filters, page, limit) => {
 export const findTodoById = async (id) => {
   return Todo.findById(id)
 }
-
 export const create = async (userId, data) => {
-
   const newTodo = new Todo({
     userId: userId,
     ...data
   })
-
   return newTodo.save()
 }
 export const updateTodoById = async (id, data) => {

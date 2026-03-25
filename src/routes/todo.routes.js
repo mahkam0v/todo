@@ -10,7 +10,7 @@ import {
 const router = Router()
 
 router.get("/", getAllTodos)
-router.get("/todos/:id", getTodoById)
+router.get("/:id", getTodoById)
 router.post("/user/:userId", createTodo)
 router.put("/update/:id", updateTodo)
 router.delete("/delete/:id", deleteTodo)
