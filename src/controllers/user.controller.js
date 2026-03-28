@@ -1,12 +1,13 @@
 import * as userService from "../services/user.service.js"
 
 export const getUsers = async (req, res, next) => {
-	try {
-		const users = await userService.getUsers(req.query)
-		res.json(users)
-	} catch (error) {
-		next(error)
-	}
+  try {
+    const { search } = req.query;
+    const users = await userService.getAllUsers(search);
+    res.json(users);
+  } catch (error) {
+    next(error);
+  }
 }
 
 export const getUser = async (req, res, next) => {

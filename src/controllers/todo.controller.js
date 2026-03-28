@@ -42,10 +42,9 @@ export const getTodoById = async (req, res, next) => {
 // todo.controller.js
 export const createTodo = async (req, res, next) => {
   try {
-    // Servisga BITTA OB'EKT ichida hamma narsani yuboramiz
     const todo = await todoService.createTodo({
       ...req.body,
-      userId: req.params.userId // URL-dan kelgan ID-ni ham qo'shamiz
+      userId: req.params.userId
     });
     res.status(201).json(todo);
   } catch (error) {

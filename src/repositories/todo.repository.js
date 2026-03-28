@@ -33,6 +33,15 @@ export const updateTodoById = async (id, data) => {
   return Todo.findByIdAndUpdate(id, data, { new: true })
 }
 
+
 export const deleteTodoById = async (id) => {
   return Todo.findByIdAndDelete(id)
 }
+
+export const update = async (id, data) => {   
+  return await Todo.findByIdAndUpdate(id, data, { new: true });
+};
+
+export const remove = async (id) => {
+  return await Todo.findByIdAndDelete(id);
+};
