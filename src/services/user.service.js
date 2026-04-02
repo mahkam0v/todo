@@ -54,7 +54,7 @@
 // 		const error = new Error("Email already exists")
 // 		error.statusCode = 400
 // 		throw error
-// 	}
+// 	} 
 
 // 	if (!PhoneNumberCheck(phoneNumber)) {
 //     const error = new Error("Invalid phone format! Must be +998XXXXXXXXX");

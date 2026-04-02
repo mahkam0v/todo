@@ -3,6 +3,7 @@ import dotenv from "dotenv"
 import { connectDB } from "./config/db.js"
 import userRoutes from "./routes/user.routes.js"
 import todoRoutes from "./routes/todo.routes.js" 
+import noteRoutes from "./routes/note.routes.js"
 
 dotenv.config()
 
@@ -13,6 +14,7 @@ app.use(express.json())
 
 app.use("/api/users", userRoutes)
 app.use("/api/todos", todoRoutes) 
+app.use("/api/notes", noteRoutes)
 app.use("/uploads", express.static("uploads"))
 
 

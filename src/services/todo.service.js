@@ -17,7 +17,7 @@ export const getTodoById = async (id) => {
 }
 
 
-export const getTodos = async (query) => {
+export const getAllTodos = async (query) => {
   const filters = {}
 
   if (query.title) {

@@ -3,7 +3,7 @@ import * as userService from "../services/user.service.js"
 export const getUsers = async (req, res, next) => {
   try {
     const { search } = req.query;
-    const users = await userService.getAllUsers(search);
+    const users = await userService.getUsers(search);
     res.json(users);
   } catch (error) {
     next(error);
